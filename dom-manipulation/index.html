@@ -2,20 +2,51 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dynamic Quote Generator</title>
 </head>
 <body>
 
 <h1>Dynamic Quote Generator</h1>
 
+<!-- Display Area -->
 <div id="quoteDisplay"></div>
 
-<button id="newQuote">Show New Quote</button>
+<!-- Show new quote button -->
+<button id="newQuote" onclick="showRandomQuote()">Show New Quote</button>
 
+<hr>
+
+<!-- Add quote form -->
 <div>
     <input id="newQuoteText" type="text" placeholder="Enter a new quote">
     <input id="newQuoteCategory" type="text" placeholder="Enter quote category">
-    <button id="addQuoteBtn">Add Quote</button>
+    <button onclick="addQuote()">Add Quote</button>
+</div>
+
+<hr>
+
+<!-- Category filter -->
+<div>
+    <label for="categoryFilter">Filter by Category:</label>
+    <select id="categoryFilter" onchange="filterQuotes()">
+        <option value="all">All Categories</option>
+    </select>
+</div>
+
+<hr>
+
+<!-- JSON export/import -->
+<div>
+    <button onclick="exportToJson()">Export Quotes</button>
+    <input type="file" accept=".json" onchange="importFromJsonFile(event)">
+</div>
+
+<hr>
+
+<!-- Sync button for Task 3 -->
+<div>
+    <button onclick="syncWithServer()">Sync with Server</button>
 </div>
 
 <script src="script.js"></script>
